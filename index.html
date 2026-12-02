@@ -199,6 +199,13 @@
       a.href = (android && g) || (ios && i) || i || g;
     });
   })();
+  // 화면보다 긴 패널은 바닥까지 다 보인 뒤에 붙게(sticky top을 음수로) — 시리즈가 늘어도 아래 칸이 덮이지 않게
+  (() => {
+    const fit = (el) => { el.style.top = Math.min(0, innerHeight - el.offsetHeight) + 'px'; };
+    const ro = new ResizeObserver((es) => es.forEach((e) => fit(e.target)));
+    document.querySelectorAll('.app').forEach((el) => ro.observe(el));
+    addEventListener('resize', () => document.querySelectorAll('.app').forEach(fit));
+  })();
 </script>
 </body>
 </html>

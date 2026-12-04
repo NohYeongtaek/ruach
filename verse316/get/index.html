@@ -6,13 +6,30 @@
 <meta name="robots" content="noindex">
 <title>Verse316 · 말씀316</title>
 <script>
-  // 광고 링크: 안드로이드는 Google Play, iPhone·iPad는 App Store로 바로 보낸다
+  // 광고 링크: 안드로이드는 Google Play, iPhone·iPad는 App Store로 보낸다.
+  // Meta 픽셀: PageView + StoreRedirect(platform)를 보낸 뒤 넘긴다. PIXEL_ID가 비면 예전처럼 바로 넘긴다.
+  const PIXEL_ID = '';
   (() => {
     const ua = navigator.userAgent;
     const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-    const to = /Android/i.test(ua) ? 'https://play.google.com/store/apps/details?id=com.ruach.verse316'
+    const android = /Android/i.test(ua);
+    const to = android ? 'https://play.google.com/store/apps/details?id=com.ruach.verse316'
       : ios ? 'https://apps.apple.com/app/id6821220614' : null;
-    if (to) location.replace(to);
+    let gone = false;
+    const go = () => { if (to && !gone) { gone = true; location.replace(to); } };
+    if (!PIXEL_ID) return go();
+    const q = window.fbq = function () { q.callMethod ? q.callMethod.apply(q, arguments) : q.queue.push(arguments); };
+    if (!window._fbq) window._fbq = q;
+    q.push = q; q.loaded = true; q.version = '2.0'; q.queue = [];
+    fbq('init', PIXEL_ID);
+    fbq('track', 'PageView');
+    fbq('trackCustom', 'StoreRedirect', { platform: android ? 'android' : ios ? 'ios' : 'desktop' });
+    const sc = document.createElement('script');
+    sc.async = true; sc.src = 'https://connect.facebook.net/en_US/fbevents.js';
+    sc.onload = () => setTimeout(go, 250);   // 신호를 보낼 짧은 틈
+    sc.onerror = go;
+    document.head.appendChild(sc);
+    setTimeout(go, 1500);                    // 느린 망·차단기에서도 1.5초 안에 넘긴다
   })();
 </script>
 <style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:16px;text-align:center;font-family:-apple-system,system-ui,sans-serif;background:#071525;color:#fff}a{color:#fff;font-size:18px}</style>

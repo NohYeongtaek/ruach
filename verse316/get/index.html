@@ -13,8 +13,14 @@
     const ua = navigator.userAgent;
     const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
     const android = /Android/i.test(ua);
-    const to = android ? 'https://play.google.com/store/apps/details?id=com.ruach.verse316'
-      : ios ? 'https://apps.apple.com/app/id6821220614' : null;
+    // 설치 추적: 광고의 utm_campaign(en·ko·br)을 스토어에 넘긴다 — Play는 referrer, App Store는 캠페인 링크(pt=제공자 토큰, ct=캠페인).
+    // APPLE_PT는 App Store Connect → 앱 분석 → 캠페인 링크 만들기에 나오는 숫자(API로는 못 받음). 비면 ct 없이 넘긴다.
+    const APPLE_PT = '';
+    const camp = (new URLSearchParams(location.search).get('utm_campaign') || 'direct').replace(/[^a-z0-9_-]/gi, '').slice(0, 30);
+    const src = (new URLSearchParams(location.search).get('utm_source') || 'web').replace(/[^a-z0-9_-]/gi, '').slice(0, 20);
+    const to = android ? 'https://play.google.com/store/apps/details?id=com.ruach.verse316&referrer='
+        + encodeURIComponent(`utm_source=${src}&utm_medium=paid&utm_campaign=${camp}`)
+      : ios ? 'https://apps.apple.com/app/id6821220614' + (APPLE_PT ? `?pt=${APPLE_PT}&ct=${src}_${camp}&mt=8` : '') : null;
     let gone = false;
     const go = () => { if (to && !gone) { gone = true; location.replace(to); } };
     if (!PIXEL_ID) return go();

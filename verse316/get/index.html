@@ -19,7 +19,7 @@
     const camp = (new URLSearchParams(location.search).get('utm_campaign') || 'direct').replace(/[^a-z0-9_-]/gi, '').slice(0, 30);
     const src = (new URLSearchParams(location.search).get('utm_source') || 'web').replace(/[^a-z0-9_-]/gi, '').slice(0, 20);
     const to = android ? 'https://play.google.com/store/apps/details?id=com.ruach.verse316&referrer='
-        + encodeURIComponent(`utm_source=${src}&utm_medium=paid&utm_campaign=${camp}`)
+        + encodeURIComponent(`utm_source=${src}&utm_medium=${src === 'web' ? 'web' : 'paid'}&utm_campaign=${camp}`)
       : ios ? 'https://apps.apple.com/app/id6821220614' + (APPLE_PT ? `?pt=${APPLE_PT}&ct=${src}_${camp}&mt=8` : '') : null;
     let gone = false;
     const go = () => { if (to && !gone) { gone = true; location.replace(to); } };

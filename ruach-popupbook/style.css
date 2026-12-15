@@ -32,3 +32,21 @@ dd { margin: 4px 0 0; color: var(--ink-2); }
 .books b { display: block; }
 .books span { color: var(--ink-2); font-size: 14px; }
 .books .get { margin: 6px 0 0 12px; font-size: 14px; color: var(--ink-2); }
+
+/* 시리즈 목록 페이지(index.html): 권마다 아이콘·부제·장면 수·스토어 단추. 구약/신약으로 나눈다 */
+.series-page main { max-width: 760px; }
+.series-page h1 { font-size: clamp(30px, 5vw, 40px); }
+.series-page .facts { margin: 0; color: var(--ink-2); font-size: 14px; }
+.series-page h2 { margin-top: 32px; color: var(--accent); font-size: 15px; letter-spacing: .04em; }
+.books .no { color: var(--accent); }
+ol.books > li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; align-items: start; padding: 16px; border: 1px solid var(--line); border-radius: 18px; }
+ol.books img { width: 72px; height: 72px; border-radius: 16px; }
+ol.books h3 { margin: 2px 0 2px; font-size: 20px; }
+ol.books .sub { margin: 0 0 12px; color: var(--ink-2); font-size: 15px; }
+.stores { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; background: var(--accent); color: #1f3157; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--accent); }
+.btn:hover { background: transparent; color: var(--accent); }
+.btn[aria-disabled="true"] { background: transparent; color: var(--ink-2); border-color: var(--line); cursor: default; }
+ol.books .docs { margin: 8px 0 0; display: flex; flex-wrap: wrap; column-gap: 16px; font-size: 14px; }
+ol.books .docs a { padding-block: 6px; color: var(--ink-2); }
+@media (max-width: 480px) { .series-page article { padding: 18px 14px; } ol.books > li { grid-template-columns: 52px minmax(0, 1fr); gap: 12px; padding: 12px; } ol.books img { width: 52px; height: 52px; border-radius: 12px; } .btn { padding: 0 13px; font-size: 14px; } }
